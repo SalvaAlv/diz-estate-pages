@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="DIZ ESTATE: asesoría inmobiliaria para encontrar el espacio adecuado." />
+  <title>DIZ ESTATE — Espacios para lo que viene</title>
+<style>
+  @import url("https://api.fontshare.com/v2/css?f[]=melodrama@400,500&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+
+    body {
+      margin: 0;
+    }
+
+  #diz-ghl {
+    --ink: #171916;
+    --paper: #f3f4f1;
+    --muted: #626963;
+    --lime: #d8ff29;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Inter", sans-serif;
+    overflow: hidden;
+    scroll-behavior: smooth;
+  }
+
+  #diz-ghl *,
+  #diz-ghl *::before,
+  #diz-ghl *::after {
+    box-sizing: border-box;
+  }
+
+  #diz-ghl a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #diz-ghl .hero {
+    position: relative;
+    min-height: min(860px, 100svh);
+    padding: 28px clamp(22px, 6vw, 94px) 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fff;
+    background: #202523;
+  }
+
+  #diz-ghl .hero::before,
+  #diz-ghl .hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+  }
+
+  #diz-ghl .hero::before {
+    background: url("https://vibe.filesafe.space/1796154093404240513/assets/fdeaa9b7-5c3d-43a8-92fc-87ae79fc2743.png")
+      center 46% / cover no-repeat;
+    transform: scale(1.015);
+    animation: diz-hero-image-in 1.2s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  #diz-ghl .hero::after {
+    background:
+      linear-gradient(90deg, rgba(12, 17, 15, 0.66), rgba(12, 17, 15, 0.12) 76%),
+      linear-gradient(0deg, rgba(5, 7, 6, 0.6), transparent 40%);
+  }
+
+  #diz-ghl .nav {
+    position: relative;
+    z-index: 3;
+    width: min(1120px, 100%);
+    min-height: 68px;
+    margin: 0 auto;
+    padding: 7px 8px 7px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: rgba(235, 239, 239, 0.2);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    animation: diz-nav-in 0.7s 0.15s both;
+  }
+
+  #diz-ghl .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    font:
+      600 19px/1 "Manrope",
+      sans-serif;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  #diz-ghl .brand img {
+    width: 35px;
+    height: 35px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  #diz-ghl .desktop-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 3vw, 42px);
+  }
+
+  #diz-ghl .desktop-links a,
+  #diz-ghl .mobile-links a {
+    color: rgba(255, 255, 255, 0.92);
+    font:
+      500 14px/1 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .desktop-links a:hover,
+  #diz-ghl .mobile-links a:hover {
+    opacity: 0.72;
+  }
+
+  #diz-ghl .nav-cta {
+    min-height: 50px;
+    padding: 0 23px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff !important;
+    background: #111;
+  }
+
+  #diz-ghl .mobile-menu {
+    display: none;
+  }
+
+  #diz-ghl .hero-copy {
+    width: min(850px, 100%);
+    margin: auto 0;
+    padding: 88px 0 76px;
+    animation: diz-content-in 0.85s 0.35s both;
+  }
+
+  #diz-ghl .eyebrow,
+  #diz-ghl .eyebrow-dark {
+    margin: 0 0 22px;
+    font:
+      600 11px/1.3 "Manrope",
+      sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  #diz-ghl .eyebrow {
+    color: var(--lime);
+  }
+
+  #diz-ghl h1 {
+    max-width: 930px;
+    margin: 0;
+    font:
+      500 clamp(62px, 9.2vw, 132px)/0.94 "Melodrama",
+      Georgia,
+      serif;
+    letter-spacing: -0.045em;
+  }
+
+  #diz-ghl h1 em,
+  #diz-ghl .intro h2 em,
+  #diz-ghl .services h2 em,
+  #diz-ghl .properties h2 em,
+  #diz-ghl .contact h2 em {
+    font-weight: 400;
+  }
+
+  #diz-ghl .hero-description {
+    max-width: 450px;
+    margin: 26px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font:
+      400 16px/1.7 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .hero-actions {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 27px;
+  }
+
+  #diz-ghl .button {
+    min-height: 54px;
+    padding: 0 22px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font:
+      600 13px/1 "Manrope",
+      sans-serif;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  #diz-ghl .button:hover {
+    transform: translateY(-2px);
+  }
+
+  #diz-ghl .button-lime {
+    color: #141713;
+    background: var(--lime);
+  }
+
+  #diz-ghl .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font:
+      500 13px/1 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .hero-bottom {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: rgba(255, 255, 255, 0.84);
+    font:
+      600 10px/1.4 "Manrope",
+      sans-serif;
+    letter-spacing: 0.14em;
+  }
+
+  #diz-ghl .hero-bottom i {
+    margin: 0 8px;
+    color: var(--lime);
+    font-style: normal;
+  }
+
+  #diz-ghl .hero-bottom a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  #diz-ghl .properties {
+    padding: clamp(64px, 8vw, 104px) clamp(22px, 8vw, 124px);
+    background: var(--paper);
+  }
+
+  #diz-ghl .properties-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: clamp(30px, 6vw, 90px);
+  }
+
+  #diz-ghl .properties-heading > div:first-child {
+    flex: 1 1 auto;
+  }
+
+  #diz-ghl .eyebrow-dark {
+    color: #687067;
+  }
+
+  #diz-ghl h2 {
+    margin: 0;
+    font:
+      500 clamp(38px, 5.2vw, 76px)/1.02 "Melodrama",
+      Georgia,
+      serif;
+    letter-spacing: -0.04em;
+  }
+
+  #diz-ghl .properties h2 em,
+  #diz-ghl .intro h2 em,
+  #diz-ghl .services h2 em {
+    color: #747b71;
+  }
+
+  #diz-ghl .properties-aside {
+    flex: 0 1 330px;
+    padding-bottom: 5px;
+  }
+
+  #diz-ghl .properties-aside p,
+  #diz-ghl .intro-copy > p,
+  #diz-ghl .services-heading > p {
+    max-width: 410px;
+    margin: 0 0 20px;
+    color: var(--muted);
+    font:
+      400 15px/1.8 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .property-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #252a24;
+    font:
+      600 12px/1.3 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .property-grid {
+    margin-top: 42px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #diz-ghl .property-card {
+    min-width: 0;
+    background: #fff;
+  }
+
+  #diz-ghl .property-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 1.18;
+    overflow: hidden;
+    background: #d7dad4;
+  }
+
+  #diz-ghl .property-image::after {
+    position: absolute;
+    inset: 35% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.32));
+  }
+
+  #diz-ghl .property-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  #diz-ghl .property-image:hover img {
+    transform: scale(1.035);
+  }
+
+  #diz-ghl .property-tag {
+    position: absolute;
+    z-index: 1;
+    left: 16px;
+    bottom: 15px;
+    color: #fff;
+    font:
+      600 9px/1 "Manrope",
+      sans-serif;
+    letter-spacing: 0.15em;
+  }
+
+  #diz-ghl .property-arrow {
+    position: absolute;
+    z-index: 1;
+    right: 14px;
+    bottom: 12px;
+    color: #fff;
+    font-size: 19px;
+  }
+
+  #diz-ghl .property-details {
+    min-height: 124px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 17px;
+  }
+
+  #diz-ghl .property-details p {
+    margin: 0 0 7px;
+    color: #72796f;
+    font:
+      500 10px/1.4 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .property-details h3 {
+    margin: 0;
+    color: #222722;
+    font:
+      500 clamp(18px, 1.8vw, 23px)/1.15 "Manrope",
+      sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  #diz-ghl .property-details > span {
+    color: #676e67;
+    font:
+      400 11px/1.4 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .intro {
+    padding: clamp(82px, 11vw, 150px) clamp(22px, 8vw, 124px);
+    background: #fbfbf9;
+  }
+
+  #diz-ghl .intro-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #4a514b;
+    font:
+      600 11px/1.4 "Manrope",
+      sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  #diz-ghl .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a9cc2d;
+    box-shadow: 0 0 0 4px rgba(169, 204, 45, 0.17);
+  }
+
+  #diz-ghl .intro-copy {
+    max-width: 1120px;
+    margin: 36px 0 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 0.65fr);
+    align-items: end;
+    gap: clamp(30px, 7vw, 110px);
+  }
+
+  #diz-ghl .intro-copy > p {
+    margin-bottom: 5px;
+  }
+
+  #diz-ghl .services {
+    padding: clamp(72px, 9vw, 128px) clamp(22px, 8vw, 124px);
+    background: #e6e8e2;
+  }
+
+  #diz-ghl .services-heading {
+    margin-bottom: 48px;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 35px;
+  }
+
+  #diz-ghl .services-heading > p {
+    margin-bottom: 5px;
+  }
+
+  #diz-ghl .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid #b8bdb4;
+  }
+
+  #diz-ghl .service-card {
+    min-height: 210px;
+    padding: 22px 24px 18px 0;
+    border-bottom: 1px solid #b8bdb4;
+    display: grid;
+    grid-template-columns: 35px 1fr 22px;
+    align-items: start;
+    gap: 15px;
+  }
+
+  #diz-ghl .service-card + .service-card {
+    padding-left: 24px;
+    border-left: 1px solid #b8bdb4;
+  }
+
+  #diz-ghl .service-number {
+    color: #72796f;
+    font:
+      500 12px/1.5 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .service-card h3 {
+    margin: 42px 0 8px;
+    font:
+      500 clamp(21px, 2.4vw, 32px)/1.1 "Manrope",
+      sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  #diz-ghl .service-card p {
+    max-width: 270px;
+    margin: 0;
+    color: #5e655d;
+    font:
+      400 13px/1.65 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .service-arrow {
+    color: #4b514a;
+    font-size: 19px;
+  }
+
+  #diz-ghl .contact {
+    padding: clamp(72px, 9vw, 128px) clamp(22px, 8vw, 124px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    align-items: center;
+    gap: clamp(36px, 8vw, 120px);
+    color: #f3f4f1;
+    background: #171916;
+  }
+
+  #diz-ghl .contact h2 {
+    max-width: 720px;
+    font:
+      500 clamp(42px, 5vw, 70px)/1.02 "Melodrama",
+      Georgia,
+      serif;
+  }
+
+  #diz-ghl .contact-copy > p:last-child {
+    max-width: 440px;
+    margin: 22px 0 0;
+    color: #c1c5bd;
+    font:
+      400 14px/1.7 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .contact-card {
+    padding: clamp(24px, 3.2vw, 40px);
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  #diz-ghl .contact-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 30px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #171916;
+    background: var(--lime);
+  }
+
+  #diz-ghl .contact-role {
+    margin: 0 0 8px;
+    color: #687067;
+    font:
+      600 10px/1.4 "Manrope",
+      sans-serif;
+    letter-spacing: 0.15em;
+  }
+
+  #diz-ghl .contact-card h3 {
+    margin: 0 0 23px;
+    font:
+      500 26px/1.1 "Manrope",
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  #diz-ghl .contact-whatsapp {
+    min-height: 48px;
+    padding: 0 17px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #171916;
+    background: var(--lime);
+    font:
+      600 12px/1 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .contact-phone {
+    display: block;
+    margin-top: 15px;
+    color: #555d55;
+    font:
+      500 12px/1.4 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .footer {
+    min-height: 100px;
+    padding: 26px clamp(22px, 8vw, 124px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    color: #f3f4f1;
+    background: #111310;
+  }
+
+  #diz-ghl .footer-brand {
+    font:
+      600 18px/1 "Manrope",
+      sans-serif;
+  }
+
+  #diz-ghl .footer p {
+    margin: 0;
+    color: #c1c5bd;
+    font:
+      400 11px/1.5 "Manrope",
+      sans-serif;
+    letter-spacing: 0.12em;
+  }
+
+  #diz-ghl .footer a:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+    font:
+      500 12px/1 "Manrope",
+      sans-serif;
+  }
+
+  @keyframes diz-hero-image-in {
+    from {
+      opacity: 0.55;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.015);
+    }
+  }
+
+  @keyframes diz-nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes diz-content-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 800px) {
+    #diz-ghl .hero {
+      min-height: min(820px, 100svh);
+      padding: 16px 18px 22px;
+    }
+
+    #diz-ghl .nav {
+      min-height: 58px;
+      padding: 6px 12px 6px 15px;
+    }
+
+    #diz-ghl .brand {
+      font-size: 16px;
+    }
+
+    #diz-ghl .brand img {
+      width: 30px;
+      height: 30px;
+    }
+
+    #diz-ghl .desktop-links {
+      display: none;
+    }
+
+    #diz-ghl .mobile-menu {
+      position: relative;
+      display: block;
+    }
+
+    #diz-ghl .mobile-menu summary {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      list-style: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+    }
+
+    #diz-ghl .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    #diz-ghl .menu-icon,
+    #diz-ghl .menu-icon::before,
+    #diz-ghl .menu-icon::after {
+      width: 18px;
+      height: 1px;
+      display: block;
+      background: currentColor;
+    }
+
+    #diz-ghl .menu-icon {
+      position: relative;
+    }
+
+    #diz-ghl .menu-icon::before,
+    #diz-ghl .menu-icon::after {
+      position: absolute;
+      left: 0;
+      content: "";
+    }
+
+    #diz-ghl .menu-icon::before {
+      top: -5px;
+    }
+
+    #diz-ghl .menu-icon::after {
+      top: 5px;
+    }
+
+    #diz-ghl .mobile-links {
+      position: absolute;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(280px, calc(100vw - 42px));
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: rgba(25, 31, 28, 0.97);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+    }
+
+    #diz-ghl .mobile-menu[open] .mobile-links {
+      display: flex;
+    }
+
+    #diz-ghl .mobile-links a {
+      padding: 14px 4px;
+    }
+
+    #diz-ghl .mobile-links .nav-cta {
+      margin-top: 8px;
+      justify-content: center;
+    }
+
+    #diz-ghl .hero-copy {
+      padding: 90px 0 62px;
+    }
+
+    #diz-ghl h1 {
+      font-size: clamp(54px, 12vw, 88px);
+    }
+
+    #diz-ghl .hero-description {
+      max-width: 400px;
+      font-size: 14px;
+    }
+
+    #diz-ghl .properties,
+    #diz-ghl .intro,
+    #diz-ghl .services,
+    #diz-ghl .contact {
+      padding-right: 22px;
+      padding-left: 22px;
+    }
+
+    #diz-ghl .properties-heading,
+    #diz-ghl .services-heading {
+      display: block;
+    }
+
+    #diz-ghl .properties-aside,
+    #diz-ghl .services-heading > p {
+      margin-top: 20px;
+    }
+
+    #diz-ghl .property-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    #diz-ghl .property-image {
+      aspect-ratio: 1.35;
+    }
+
+    #diz-ghl .intro-copy {
+      grid-template-columns: 1fr;
+      gap: 23px;
+      margin-top: 27px;
+    }
+
+    #diz-ghl .service-grid {
+      grid-template-columns: 1fr;
+    }
+
+    #diz-ghl .service-card,
+    #diz-ghl .service-card + .service-card {
+      min-height: 142px;
+      padding: 18px 0;
+      border-left: 0;
+    }
+
+    #diz-ghl .service-card h3 {
+      margin: 18px 0 7px;
+    }
+
+    #diz-ghl .contact {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding-top: 72px;
+      padding-bottom: 72px;
+    }
+
+    #diz-ghl .contact-card {
+      max-width: 540px;
+    }
+
+    #diz-ghl .footer {
+      padding: 28px 22px;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #diz-ghl .hero {
+      min-height: 740px;
+    }
+
+    #diz-ghl .hero::before {
+      background-position: 58% center;
+    }
+
+    #diz-ghl .hero::after {
+      background:
+        linear-gradient(90deg, rgba(12, 17, 15, 0.52), rgba(12, 17, 15, 0.18)),
+        linear-gradient(0deg, rgba(5, 7, 6, 0.68), transparent 56%);
+    }
+
+    #diz-ghl .hero-copy {
+      padding: 80px 0 54px;
+    }
+
+    #diz-ghl h1 {
+      font-size: clamp(48px, 13vw, 66px);
+    }
+
+    #diz-ghl .hero-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    #diz-ghl .hero-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    #diz-ghl .hero-bottom > span {
+      font-size: 9px;
+    }
+
+    #diz-ghl h2 {
+      font-size: clamp(38px, 10vw, 52px);
+    }
+
+    #diz-ghl .contact h2 {
+      font-size: clamp(42px, 11vw, 58px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #diz-ghl *,
+    #diz-ghl *::before,
+    #diz-ghl *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+</head>
+<body>
+<div id="diz-ghl">
+  <header class="hero" id="diz-inicio">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#diz-inicio">
+        <img
+          src="https://vibe.filesafe.space/1796154093404240513/attachments/10c04147-ee7e-441a-a5e7-5d7c1a5e24eb.jpg"
+          alt=""
+        />
+        <span>DIZ ESTATE</span>
+      </a>
+      <div class="desktop-links">
+        <a href="#diz-estudio">Estudio</a>
+        <a href="#diz-servicios">Servicios</a>
+        <a href="#diz-propiedades">Propiedades</a>
+        <a class="nav-cta" href="#diz-contacto">Hablemos <span aria-hidden="true">↗</span></a>
+      </div>
+      <details class="mobile-menu">
+        <summary aria-label="Abrir menú"><span class="menu-icon"></span></summary>
+        <div class="mobile-links">
+          <a href="#diz-estudio">Estudio</a>
+          <a href="#diz-servicios">Servicios</a>
+          <a href="#diz-propiedades">Propiedades</a>
+          <a class="nav-cta" href="#diz-contacto">Hablemos <span aria-hidden="true">↗</span></a>
+        </div>
+      </details>
+    </nav>
+
+    <div class="hero-copy">
+      <p class="eyebrow">DIZ ESTATE · ASESORÍA INMOBILIARIA</p>
+      <h1>Espacios para<br /><em>lo que viene.</em></h1>
+      <p class="hero-description">
+        Compra, renta o encuentra una nueva oportunidad con una guía cercana y clara.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-lime" href="#diz-propiedades">
+          Explorar propiedades <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link" href="#diz-estudio">
+          Conoce el estudio <span aria-hidden="true">↘</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <span>COMPRA <i>·</i> RENTA <i>·</i> INVERSIÓN</span>
+      <a href="#diz-estudio">Desliza para descubrir <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="properties" id="diz-propiedades">
+      <div class="properties-heading">
+        <div>
+          <p class="eyebrow-dark">FICHAS DE MUESTRA · CONTENIDO EDITABLE</p>
+          <h2>Propiedades<br /><em>destacadas.</em></h2>
+        </div>
+        <div class="properties-aside">
+          <p>
+            Una selección para distintos momentos. Las fotos y los datos de estas fichas se
+            reemplazan por el inventario confirmado.
+          </p>
+          <a class="property-contact" href="#diz-contacto">
+            Consultar disponibilidad <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="property-grid">
+        <article class="property-card">
+          <a
+            class="property-image"
+            href="#diz-contacto"
+            aria-label="Solicitar información sobre residencia contemporánea"
+          >
+            <img
+              src="https://vibe.filesafe.space/1796154093404240513/assets/fdeaa9b7-5c3d-43a8-92fc-87ae79fc2743.png"
+              alt=""
+              loading="lazy"
+            />
+            <span class="property-tag">VENTA · EJEMPLO</span>
+            <span class="property-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="property-details">
+            <div>
+              <p>Casa · ficha editable</p>
+              <h3>Residencia contemporánea</h3>
+            </div>
+            <span>Ubicación y precio por confirmar</span>
+          </div>
+        </article>
+
+        <article class="property-card">
+          <a
+            class="property-image"
+            href="#diz-contacto"
+            aria-label="Solicitar información sobre espacio urbano"
+          >
+            <img
+              src="https://vibe.filesafe.space/1796154093404240513/assets/5cf25f52-26e1-42b6-bd2f-921845cb6c49.jpg"
+              alt=""
+              loading="lazy"
+            />
+            <span class="property-tag">RENTA · EJEMPLO</span>
+            <span class="property-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="property-details">
+            <div>
+              <p>Departamento · ficha editable</p>
+              <h3>Espacio urbano</h3>
+            </div>
+            <span>Ubicación y precio por confirmar</span>
+          </div>
+        </article>
+
+        <article class="property-card">
+          <a
+            class="property-image"
+            href="#diz-contacto"
+            aria-label="Solicitar información sobre casa con carácter"
+          >
+            <img
+              src="https://vibe.filesafe.space/1796154093404240513/assets/fc20ef04-a529-4710-b793-bf3570b951b9.jpg"
+              alt=""
+              loading="lazy"
+            />
+            <span class="property-tag">INVERSIÓN · EJEMPLO</span>
+            <span class="property-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="property-details">
+            <div>
+              <p>Residencia · ficha editable</p>
+              <h3>Casa con carácter</h3>
+            </div>
+            <span>Ubicación y precio por confirmar</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="intro" id="diz-estudio">
+      <div class="intro-label"><span class="pulse"></span>Una búsqueda con intención</div>
+      <div class="intro-copy">
+        <h2>
+          No se trata solo de encontrar un lugar.<br /><em>Se trata de encontrar el indicado.</em>
+        </h2>
+        <p>
+          DIZ ESTATE conecta personas con espacios y oportunidades inmobiliarias. Esta estructura
+          presenta la marca, sus servicios y su catálogo sin depender de una propiedad específica.
+        </p>
+      </div>
+    </section>
+
+    <section class="services" id="diz-servicios">
+      <div class="services-heading">
+        <div>
+          <p class="eyebrow-dark">CÓMO PODEMOS AYUDAR</p>
+          <h2>Una guía clara<br /><em>en cada paso.</em></h2>
+        </div>
+        <p>Tres caminos, una atención personal. Elige el que se acerca a lo que estás buscando.</p>
+      </div>
+      <div class="service-grid">
+        <a class="service-card" href="#diz-contacto">
+          <span class="service-number">01</span>
+          <div>
+            <h3>Compra</h3>
+            <p>Encuentra un espacio que acompañe lo que viene.</p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card" href="#diz-contacto">
+          <span class="service-number">02</span>
+          <div>
+            <h3>Renta</h3>
+            <p>Opciones claras para cada etapa y estilo de vida.</p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="service-card" href="#diz-contacto">
+          <span class="service-number">03</span>
+          <div>
+            <h3>Asesoría</h3>
+            <p>Acompañamiento para tomar decisiones con confianza.</p>
+          </div>
+          <span class="service-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact" id="diz-contacto">
+      <div class="contact-copy">
+        <p class="eyebrow">HABLEMOS</p>
+        <h2>Tu próximo espacio empieza con una conversación.</h2>
+        <p>Cuéntanos qué estás buscando y te orientamos en el siguiente paso.</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon" aria-hidden="true">↗</div>
+        <p class="contact-role">CONTACTO</p>
+        <p>Los datos de contacto estarán disponibles próximamente.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#diz-inicio">DIZ ESTATE</a>
+    <p>COMPRA · RENTA · INVERSIÓN</p>
+    <a href="#diz-inicio">Volver arriba <span aria-hidden="true">↗</span></a>
+  </footer>
+</div>
+</body>
+</html>
